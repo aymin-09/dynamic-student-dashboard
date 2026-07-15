@@ -1,158 +1,213 @@
-/* Color Palette & Custom Properties */
+/* Modern Color System & Variables */
 :root {
-    --primary-color: #0b5fa5;
-    --secondary-color: #00bcd4;
-    --dark-bg: #111827;
-    --light-bg: #f3f4f6;
-    --card-bg: #ffffff;
-    --text-primary: #1f2937;
-    --text-muted: #6b7280;
-    --border-radius: 12px;
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --primary-glow: #00bcd4;
+    --primary-blue: #0b5fa5;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --input-bg: rgba(15, 23, 42, 0.6);
+    --input-border: rgba(255, 255, 255, 0.1);
+    --success: #10b981;
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Reset & Global Styles */
+/* Base Setup */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 body {
-    background-color: var(--light-bg);
+    background: var(--bg-gradient);
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    padding: 20px;
+    padding: 24px;
+    color: var(--text-main);
+    overflow-x: hidden;
 }
 
-/* Authentication Layout */
+/* Background Decorative Glowing Orbs */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.15;
+}
+body::before {
+    top: 15%;
+    left: 20%;
+    background: var(--primary-blue);
+}
+body::after {
+    bottom: 15%;
+    right: 20%;
+    background: var(--primary-glow);
+}
+
+/* Glassmorphic Container */
 .auth-container {
     background: var(--card-bg);
-    border-radius: var(--border-radius);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
     width: 100%;
-    max-width: 480px;
-    padding: 40px 30px;
+    max-width: 440px;
+    padding: 48px 40px;
     display: flex;
     flex-direction: column;
-    gap: 25px;
-    position: relative;
-    overflow: hidden;
+    gap: 32px;
+    transition: var(--transition-smooth);
 }
 
-/* Logo & Branding */
+/* Brand Section[cite: 1] */
 .brand-section {
     text-align: center;
 }
 
 .logo {
-    width: 60px;
-    height: 60px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
-    font-size: 30px;
-    font-weight: bold;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-glow));
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 800;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    border-radius: 50%;
-    margin-bottom: 12px;
-    box-shadow: 0 4px 10px rgba(11, 95, 165, 0.3);
+    border-radius: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 20px rgba(0, 188, 212, 0.3);
+    transform: rotate(-5deg);
+    transition: var(--transition-smooth);
+}
+
+.auth-container:hover .logo {
+    transform: rotate(0deg) scale(1.05);
 }
 
 .brand-section h1 {
-    font-size: 24px;
-    color: var(--text-primary);
-    font-weight: 700;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #ffffff, #e2e8f0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .brand-section p {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--text-muted);
-    letter-spacing: 1px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
 }
 
-/* Form Visibility Settings */
+/* Dynamic Interactive Forms */
 .auth-form {
     display: none;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
     opacity: 0;
-    transform: translateY(15px);
-    transition: var(--transition);
+    transform: translateY(20px) scale(0.98);
+    transition: var(--transition-smooth);
 }
 
 .auth-form.active {
     display: flex;
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
 }
 
 .auth-form h2 {
     font-size: 22px;
-    color: var(--text-primary);
+    font-weight: 700;
+    color: #ffffff;
 }
 
 .subtitle {
     font-size: 14px;
     color: var(--text-muted);
     margin-top: -12px;
-    margin-bottom: 5px;
 }
 
-/* Inputs & Labels */
+/* Advanced Inputs & Focus Rings */
 .input-group {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
 }
 
 .input-group label {
     font-size: 13px;
     font-weight: 600;
-    color: var(--text-primary);
+    color: #cbd5e1;
+    letter-spacing: 0.3px;
 }
 
 .input-group input {
-    padding: 12px;
-    border: 1.5px solid #e5e7eb;
-    border-radius: 8px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    padding: 14px 16px;
+    border-radius: 12px;
     font-size: 15px;
-    transition: var(--transition);
+    color: #ffffff;
+    transition: var(--transition-smooth);
+}
+
+.input-group input::placeholder {
+    color: #64748b;
 }
 
 .input-group input:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(11, 95, 165, 0.15);
     outline: none;
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.15);
+    background: rgba(15, 23, 42, 0.8);
 }
 
-/* Buttons */
+/* Premium Dynamic Buttons */
 .btn {
-    padding: 13px;
+    padding: 14px;
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
+    border-radius: 12px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: var(--transition);
+    transition: var(--transition-smooth);
     text-align: center;
+    position: relative;
+    overflow: hidden;
 }
 
 .btn-primary {
-    background-color: var(--primary-color);
-    color: white;
+    background: linear-gradient(135deg, var(--primary-blue), #0284c7);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(11, 95, 165, 0.25);
 }
 
 .btn-primary:hover {
-    background-color: #084980;
-    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(11, 95, 165, 0.4);
+    transform: translateY(-2px);
+    filter: brightness(1.1);
 }
 
-/* Helper Utility Links */
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Links & Help Text */
 .form-actions {
     display: flex;
     justify-content: flex-end;
@@ -160,37 +215,44 @@ body {
 
 .form-link {
     font-size: 13px;
-    color: var(--primary-color);
+    color: var(--primary-glow);
     text-decoration: none;
     font-weight: 500;
+    transition: var(--transition-smooth);
 }
 
 .form-link:hover {
-    text-decoration: underline;
+    color: #22d3ee;
+    text-shadow: 0 0 8px rgba(34, 211, 238, 0.3);
 }
 
 .toggle-text {
     font-size: 14px;
     text-align: center;
     color: var(--text-muted);
-    margin-top: 5px;
+    margin-top: 8px;
 }
 
 .toggle-text a {
-    color: var(--primary-color);
+    color: var(--primary-glow);
     text-decoration: none;
     font-weight: 600;
+    transition: var(--transition-smooth);
 }
 
+
 .toggle-text a:hover {
+    color: #22d3ee;
     text-decoration: underline;
 }
 
-/* Responsiveness Settings */
+/* Responsive Scaling */
 @media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
     .auth-container {
-        padding: 30px 20px;
-        box-shadow: none;
-        background: transparent;
+        padding: 32px 24px;
+        border-radius: 20px;
     }
 }
