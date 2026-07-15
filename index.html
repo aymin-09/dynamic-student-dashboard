@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codiora - Student Analytics Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="brand-section">
+            <div class="logo">C</div>
+            <h1>Codiora</h1>
+            <p>Our Code Builds Your Vision</p>
+        </div>
+
+        <div class="form-box">
+            <form id="loginForm" class="auth-form active">
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Log in to your performance portal</p>
+                
+                <div class="input-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="name@school.com" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-actions">
+                    <a href="#" id="forgotPasswordBtn" class="form-link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Log In</button>
+                
+                <p class="toggle-text">Don't have an account? <a href="#" id="toRegister">Register here</a></p>
+            </form>
+
+            <form id="registerForm" class="auth-form">
+                <h2>Create Account</h2>
+                <p class="subtitle">Join the student analytics platform</p>
+                
+                <div class="input-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" placeholder="John Doe" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" placeholder="name@school.com" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="Minimum 6 characters" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+                
+                <p class="toggle-text">Already have an account? <a href="#" id="toLogin">Log in here</a></p>
+            </form>
+
+            <form id="forgotForm" class="auth-form">
+                <h2>Reset Password</h2>
+                <p class="subtitle">Enter your email to update your credentials</p>
+                
+                <div class="input-group">
+                    <label for="resetEmail">Email Address</label>
+                    <input type="email" id="resetEmail" placeholder="name@school.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="resetNewPassword">New Password</label>
+                    <input type="password" id="resetNewPassword" placeholder="Enter new password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save New Password</button>
+                
+                <p class="toggle-text"><a href="#" id="backToLogin">Back to Log In</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
